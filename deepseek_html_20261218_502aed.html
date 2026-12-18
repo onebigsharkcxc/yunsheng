@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张三 · 个人介绍</title>
+<style>
+  /* ===== 主题变量：改这里就能换配色 ===== */
+  :root {
+    --bg: #ffffff;
+    --text: #1a1a1a;
+    --muted: #666;
+    --card: #f7f7f8;
+    --accent: #4f46e5;
+    --border: #e5e5e5;
+  }
+  [data-theme="dark"] {
+    --bg: #0f1115;
+    --text: #e8e8e8;
+    --muted: #9aa0a6;
+    --card: #181b22;
+    --accent: #818cf8;
+    --border: #2a2f3a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background .3s, color .3s;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== 顶部导航 ===== */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  nav ul { display: flex; gap: 24px; list-style: none; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  nav a:hover { color: var(--accent); }
+
+  button.theme-toggle {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); border-radius: 8px;
+    padding: 6px 12px; cursor: pointer; font-size: 14px;
+  }
+
+  /* ===== 首屏 Hero ===== */
+  .hero {
+    display: flex; align-items: center; gap: 40px;
+    padding: 80px 0 60px;
+  }
+  .avatar {
+    width: 140px; height: 140px; border-radius: 50%;
+    object-fit: cover; flex-shrink: 0;
+    border: 3px solid var(--accent);
+    background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px;
+  }
+  .hero h1 { font-size: 36px; margin-bottom: 8px; }
+  .hero .tagline { color: var(--muted); font-size: 17px; margin-bottom: 20px; }
+  .social { display: flex; gap: 12px; }
+  .social a {
+    padding: 8px 16px; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); text-decoration: none; font-size: 14px;
+  }
+  .social a:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ===== 通用区块 ===== */
+  section { padding: 48px 0; }
+  section h2 {
+    font-size: 24px; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  section h2::before {
+    content: ""; width: 4px; height: 22px;
+    background: var(--accent); border-radius: 2px;
+  }
+
+  /* ===== 技能标签 ===== */
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill {
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  /* ===== 项目卡片网格 ===== */
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    transition: transform .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card h3 { font-size: 17px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .card .tags span {
+    font-size: 12px; padding: 2px 8px;
+    border-radius: 4px; background: var(--bg); color: var(--muted);
+  }
+
+  /* ===== 联系区 ===== */
+  .contact { text-align: center; padding: 60px 0; }
+  .contact a.btn {
+    display: inline-block; margin-top: 16px;
+    padding: 12px 28px; border-radius: 10px;
+    background: var(--accent); color: #fff;
+    text-decoration: none; font-weight: 500;
+  }
+
+  footer {
+    text-align: center; padding: 24px 0;
+    color: var(--muted); font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== 滚动出现动画 ===== */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ===== 手机适配 ===== */
+  @media (max-width: 640px) {
+    .hero { flex-direction: column; text-align: center; padding: 48px 0 32px; }
+    .hero h1 { font-size: 28px; }
+    .social { justify-content: center; }
+    nav ul { gap: 14px; }
+    nav ul li:nth-child(n+4) { display: none; } /* 小屏隐藏多余导航 */
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <strong>张三</strong>
+    <ul>
+      <li><a href="#about">关于</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#projects">项目</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="avatar">👨‍💻</div> <!-- 换成 <img class="avatar" src="avatar.jpg" alt="头像"> -->
+    <div>
+      <h1>张三</h1>
+      <p class="tagline">前端工程师 · 喜欢把想法变成看得见的界面</p>
+      <div class="social">
+        <a href="https://github.com/你的用户名" target="_blank">GitHub</a>
+        <a href="mailto:you@example.com">Email</a>
+        <a href="/resume.pdf" target="_blank">简历</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about" class="reveal">
+    <h2>关于我</h2>
+    <p>你好，我是张三，一名有 3 年经验的前端工程师，主要使用 React 和 TypeScript 开发 Web 应用。
+       我关注交互细节与性能优化，喜欢把复杂的需求拆解成清晰的组件。</p>
+    <p style="margin-top:12px;color:var(--muted)">工作之余我喜欢摄影和跑步，也维护一些开源小工具。</p>
+  </section>
+
+  <!-- 技能 -->
+  <section id="skills" class="reveal">
+    <h2>技能</h2>
+    <div class="skills">
+      <span class="skill">HTML / CSS</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">TypeScript</span>
+      <span class="skill">React</span>
+      <span class="skill">Vue</span>
+      <span class="skill">Node.js</span>
+      <span class="skill">Git</span>
+      <span class="skill">Figma</span>
+    </div>
+  </section>
+
+  <!-- 项目 -->
+  <section id="projects" class="reveal">
+    <h2>项目</h2>
+    <div class="projects">
+      <div class="card">
+        <h3>待办清单 App</h3>
+        <p>支持拖拽排序、本地存储和深色模式的轻量待办工具。</p>
+        <div class="tags"><span>React</span><span>Vite</span></div>
+      </div>
+      <div class="card">
+        <h3>数据看板</h3>
+        <p>基于 ECharts 的实时数据可视化面板，支持多维度筛选。</p>
+        <div class="tags"><span>Vue</span><span>ECharts</span></div>
+      </div>
+      <div class="card">
+        <h3>个人博客</h3>
+        <p>静态站点生成，Markdown 写作，自动部署到 GitHub Pages。</p>
+        <div class="tags"><span>Astro</span><span>MDX</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section id="contact" class="contact reveal">
+    <h2 style="justify-content:center;display:flex">联系我</h2>
+    <p style="color:var(--muted)">有合作意向或想聊聊技术？随时给我发邮件。</p>
+    <a class="btn" href="mailto:you@example.com">发送邮件</a>
+  </section>
+
+</main>
+
+<footer>© 2025 张三 · 用 ❤️ 和 HTML 制作</footer>
+
+<script>
+  // 深色模式切换
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+
+  function toggleTheme() {
+    const cur = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', cur);
+    localStorage.setItem('theme', cur);
+  }
+
+  // 滚动出现动画
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
