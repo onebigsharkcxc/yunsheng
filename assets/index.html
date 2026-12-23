@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云升｜高端剪辑 × 流量运营</title>
+<style>
+  :root {
+    --bg: #0B0B0C;
+    --surface: #111113;
+    --surface-2: #161618;
+    --ink: #F3EFE8;
+    --ink-soft: #D6D0C7;
+    --muted: #A6A19A;
+    --accent: #C9A063;
+    --accent-2: #E0B87C;
+    --line: rgba(255, 255, 255, 0.10);
+    --line-strong: rgba(255, 255, 255, 0.22);
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+    --paper-bg: #F1EDE5;
+    --paper-ink: #111111;
+    --paper-muted: #5C574F;
+    --paper-line: rgba(0, 0, 0, 0.14);
+    --paper-line-strong: rgba(0, 0, 0, 0.28);
+    --paper-accent: #9C6428;
+
+    --serif: "Playfair Display", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: .035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  section[id] { scroll-margin-top: 88px; }
+
+  /* ========== 导航：始终横向，不做下拉 ========== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: rgba(11, 11, 12, 0.86);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(16px);
+  }
+
+  .nav {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+  .brand-sub {
+    font-size: 10px;
+    letter-spacing: .24em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    flex: 1;
+    justify-content: center;
+    padding: 0 8px;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+
+  .nav-links a {
+    font-size: 13px;
+    letter-spacing: .08em;
+    color: var(--muted);
+    transition: color .2s;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .nav-links a:hover,
+  .nav-links a.active { color: var(--accent); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s, transform .2s;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .btn-solid {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #111;
+    font-weight: 600;
+  }
+  .btn-solid:hover {
+    background: var(--accent-2);
+    border-color: var(--accent-2);
+    color: #111;
+  }
+
+  /* ========== 首屏 ========== */
+  .hero {
+    position: relative;
+    padding: 112px 0 92px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-bg-word {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif);
+    font-size: clamp(140px, 28vw, 380px);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.024);
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 6.2vw, 82px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 26px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .hero-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: .2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-location::before,
+  .hero-location::after {
+    content: "";
+    width: 36px;
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  .hero-desc {
+    max-width: 640px;
+    margin: 0 auto 34px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-desc strong { color: var(--ink); font-weight: 600; }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 1;
+  }
+  .tag {
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.02);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .04em;
+  }
+
+  .ai-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 36px;
+    max-width: 760px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 13px 0;
+    position: relative;
+    z-index: 1;
+  }
+  .ai-strip span {
+    font-size: 12px;
+    letter-spacing: .1em;
+    color: var(--muted);
+    padding: 4px 20px;
+    position: relative;
+  }
+  .ai-strip span + span::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 12px;
+    background: var(--line-strong);
+  }
+  .ai-strip span:first-child { color: var(--accent); font-weight: 600; }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: .08em;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+  }
+  .hero-meta svg {
+    width: 14px;
+    height: 14px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ========== 数据条 ========== */
+  .stats-section {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stat {
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+  }
+  .stat + .stat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 24%;
+    height: 52%;
+    width: 1px;
+    background: var(--line);
+  }
+  .stat strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(34px, 4vw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--accent);
+    margin-bottom: 8px;
+    letter-spacing: -0.03em;
+  }
+  .stat span {
+    font-size: 11px;
+    letter-spacing: .18em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ========== 通用 section ========== */
+  section { padding: 88px 0; }
+
+  .section-head { margin-bottom: 44px; }
+  .section-head .kicker {
+    font-size: 11px;
+    letter-spacing: .26em;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.8vw, 46px);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+  }
+  .section-head p {
+    color: var(--muted);
+    max-width: 620px;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  /* ========== 案例展示 ========== */
+  .cases-section {
+    padding: 88px 0 72px;
+    overflow: hidden;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cases-viewport {
+    position: relative;
+    margin-top: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    cursor: grab;
+    padding: 8px 0 14px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .cases-viewport::-webkit-scrollbar { display: none; }
+  .cases-viewport.dragging { cursor: grabbing; }
+
+  .cases-viewport::before,
+  .cases-viewport::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .cases-viewport::before {
+    left: 0;
+    background: linear-gradient(to right, var(--surface), transparent);
+  }
+  .cases-viewport::after {
+    right: 0;
+    background: linear-gradient(to left, var(--surface), transparent);
+  }
+
+  .cases-track {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    padding: 0 32px;
+  }
+  .case-group {
+    display: flex;
+    gap: 24px;
+  }
+
+  .case-card {
+    flex: 0 0 236px;
+    width: 236px;
+  }
+  .case-img {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .case-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .7s cubic-bezier(.2,.7,.2,1);
+    -webkit-user-drag: none;
+    user-drag: none;
+    pointer-events: none;
+  }
+  .case-card:hover .case-img img { transform: scale(1.05); }
+
+  .case-img.img-error {
+    background:
+      repeating-linear-gradient(45deg, var(--surface-2), var(--surface-2) 10px, var(--surface) 10px, var(--surface) 20px);
+  }
+  .case-img.img-error::after {
+    content: "图片待上传";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .1em;
+  }
+
+  .case-meta { padding: 16px 2px 0; }
+  .case-meta h3 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .case-meta p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .cases-more {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 34px;
+  }
+  .cases-more-text {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.6vw, 30px);
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  /* ========== 关于我｜纸感浅色带 ========== */
+  .band-paper {
+    background: var(--paper-bg);
+    color: var(--paper-ink);
+    border-top: 1px solid var(--paper-line);
+    border-bottom: 1px solid var(--paper-line);
+  }
+  .band-paper .kicker { color: var(--paper-accent); }
+  .band-paper h2 { color: var(--paper-ink); }
+  .band-paper p { color: var(--paper-muted); }
+  .band-paper strong { color: var(--paper-ink); }
+
+  .about-layout {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .about-left .section-head { margin-bottom: 0; }
+  .about-right p {
+    font-size: 15px;
+    line-height: 1.95;
+    margin-bottom: 18px;
+  }
+
+  .traffic-line {
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--paper-line);
+  }
+  .traffic-big {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(42px, 6.2vw, 82px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: var(--paper-ink);
+    margin-bottom: 10px;
+  }
+  .traffic-big em {
+    font-style: normal;
+    color: var(--paper-accent);
+  }
+  .traffic-sub {
+    font-size: 13px;
+    color: var(--paper-muted);
+    letter-spacing: .04em;
+  }
+
+  /* ========== 核心优势 ========== */
+  .adv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .adv-card {
+    position: relative;
+    padding: 34px 32px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.015);
+    transition: border-color .3s, background .3s, transform .3s;
+    overflow: hidden;
+  }
+  .adv-card:hover {
+    border-color: var(--accent);
+    background: rgba(201, 160, 99, 0.05);
+    transform: translateY(-3px);
+  }
+  .adv-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width .4s;
+  }
+  .adv-card:hover::after { width: 100%; }
+
+  .adv-card .index {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: .18em;
+    margin-bottom: 14px;
+  }
+  .adv-card h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 14px;
+  }
+  .adv-card ul {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .adv-card li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .adv-card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .72em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .7;
+  }
+
+  /* ========== 作品集 ========== */
+  .works-section {
+    position: relative;
+    overflow: hidden;
+  }
+  .works-watermark {
+    position: absolute;
+    right: -20px;
+    top: 40px;
+    font-family: var(--serif);
+    font-size: clamp(100px, 18vw, 260px);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.022);
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .works-banner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.2fr auto;
+    gap: 28px;
+    align-items: center;
+    padding: 38px 0;
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .works-banner .banner-text p {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.8;
+    max-width: 520px;
+  }
+  .works-banner .btn { flex-shrink: 0; }
+
+  /* ========== 联系合作｜纸感浅色带 ========== */
+  .contact-band {
+    background: var(--paper-bg);
+    color: var(--paper-ink);
+    border-top: 1px solid var(--paper-line);
+    border-bottom: 1px solid var(--paper-line);
+  }
+  .contact-box {
+    text-align: center;
+    padding: 8px 0;
+  }
+  .contact-box .kicker {
+    font-size: 11px;
+    letter-spacing: .26em;
+    color: var(--paper-accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .contact-box h2 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4.6vw, 58px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    color: var(--paper-ink);
+  }
+  .contact-box > p {
+    color: var(--paper-muted);
+    max-width: 500px;
+    margin: 0 auto 34px;
+    font-size: 15px;
+  }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 38px;
+  }
+  .contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 32px;
+    font-size: 13px;
+    color: var(--paper-muted);
+  }
+  .contact-info strong { color: var(--paper-ink); font-weight: 600; }
+
+  .band-paper .btn,
+  .contact-band .btn {
+    border-color: var(--paper-line-strong);
+    color: var(--paper-ink);
+  }
+  .band-paper .btn:hover,
+  .contact-band .btn:hover {
+    border-color: var(--paper-accent);
+    color: var(--paper-accent);
+  }
+  .band-paper .btn-solid,
+  .contact-band .btn-solid {
+    background: var(--paper-ink);
+    border-color: var(--paper-ink);
+    color: var(--paper-bg);
+  }
+  .band-paper .btn-solid:hover,
+  .contact-band .btn-solid:hover {
+    background: var(--paper-accent);
+    border-color: var(--paper-accent);
+    color: #fff;
+  }
+
+  /* ========== 页脚 ========== */
+  footer {
+    padding: 30px 0;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: .1em;
+    color: var(--muted);
+    background: var(--bg);
+  }
+
+  /* ========== Toast ========== */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    transform: translate(-50%, 18px);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .25s;
+    z-index: 2000;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ========== 滚动浮现 ========== */
+  html.js-ready .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);
+  }
+  html.js-ready .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ========== 响应式 ========== */
+  @media (max-width: 900px) {
+    .about-layout { grid-template-columns: 1fr; gap: 36px; }
+    .adv-grid { grid-template-columns: 1fr; }
+    .nav-links { gap: 18px; }
+  }
+
+  @media (max-width: 760px) {
+    .container { padding: 0 22px; }
+    .nav { height: 66px; gap: 12px; }
+    .brand-sub { display: none; }
+    .nav-links {
+      justify-content: flex-start;
+      gap: 16px;
+      padding: 0 4px;
+    }
+    .nav-links a { font-size: 12px; }
+    .nav-actions .btn-solid {
+      padding: 9px 14px;
+      font-size: 12px;
+    }
+
+    .hero { padding: 80px 0 60px; }
+    .stats { grid-template-columns: 1fr; }
+    .stat + .stat::before { display: none; }
+    .stat { border-top: 1px solid var(--line); }
+    .stat:first-child { border-top: none; }
+
+    section { padding: 64px 0; }
+    .cases-section { padding: 64px 0 54px; }
+    .case-card { flex-basis: 200px; width: 200px; }
+    .case-group { gap: 18px; }
+    .cases-track { gap: 18px; padding: 0 22px; }
+
+    .cases-more {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .works-banner {
+      grid-template-columns: 1fr;
+      align-items: flex-start;
+      padding: 28px 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    html.js-ready .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top">
+      <span class="brand-name">云升</span>
+      <span class="brand-sub">EDIT · FLOW · AI</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">关于我</a></li>
+      <li><a href="#advantages">核心优势</a></li>
+      <li><a href="#cases">案例</a></li>
+      <li><a href="#works">作品集</a></li>
+      <li><a href="#contact">联系合作</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a class="btn btn-solid" href="#contact">聊合作</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="hero-bg-word" aria-hidden="true">YUNSHENG</div>
+
+    <div class="container">
+      <h1>
+        把片子剪好看，<br>
+        更让素材<em>跑出转化</em>。
+      </h1>
+
+      <div class="hero-location">成都 · 高端剪辑 × 流量型内容操盘</div>
+
+      <p class="hero-desc">
+        我是云升，<strong>懂流量、懂运营、懂生意、能落地</strong>。<br>
+        操盘100+账号，成片1000+条，累计播放超2亿。
+      </p>
+
+      <div class="hero-tags">
+        <span class="tag">高端商业剪辑</span>
+        <span class="tag">付费投流素材</span>
+        <span class="tag">企业 / 个人IP短视频</span>
+        <span class="tag">矩阵内容批量交付</span>
+      </div>
+
+      <div class="ai-strip" aria-label="AI 能力">
+        <span>AI 能力</span>
+        <span>AI电商</span>
+        <span>AI短剧</span>
+        <span>AI口播</span>
+        <span>AI音频</span>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn" id="heroWechatBtn" onclick="copyWechatHero(this)">复制微信</button>
+      </div>
+
+      <div class="hero-meta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"></path>
+          <circle cx="12" cy="10" r="2.5"></circle>
+        </svg>
+        <span>成都 · 可远程 / 驻场协作 · 响应快，不拖节奏</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section class="stats-section reveal" aria-label="数据">
+    <div class="container">
+      <div class="stats">
+        <div class="stat">
+          <strong>2亿+</strong>
+          <span>累计播放量</span>
+        </div>
+        <div class="stat">
+          <strong>1000+</strong>
+          <span>成片数量</span>
+        </div>
+        <div class="stat">
+          <strong>100+</strong>
+          <span>操盘账号数</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 案例展示 -->
+  <section id="cases" class="cases-section reveal">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">CASES</div>
+        <h2>合作案例</h2>
+        <p>餐饮口播、电竞、宣传片、电商带货、AI付费、Vlog、知识付费、财经IP……用结果说话，更多案例持续更新。</p>
+      </div>
+    </div>
+
+    <div class="cases-viewport" id="casesViewport">
+      <div class="cases-track" id="casesTrack">
+        <!-- 第一组：27 个案例 -->
+        <div class="case-group" id="caseGroup">
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-01.jpg" alt="本地餐饮老板口播"></div>
+            <div class="case-meta"><h3>本地餐饮老板口播</h3><p>门店信任 / 团购转化 / 老板IP</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-02.jpg" alt="餐饮招商加盟口播"></div>
+            <div class="case-meta"><h3>餐饮招商加盟口播</h3><p>品牌背书 / 加盟线索 / 招商转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-03.jpg" alt="本地生活探店口播"></div>
+            <div class="case-meta"><h3>本地生活探店口播</h3><p>到店核销 / 团购套餐 / 同城引流</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-04.jpg" alt="美业美发老板口播"></div>
+            <div class="case-meta"><h3>美业美发老板口播</h3><p>人设打造 / 私域引流 / 到店转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-05.jpg" alt="中式家具老板口播"></div>
+            <div class="case-meta"><h3>中式家具老板口播</h3><p>产品质感 / 信任建立 / 高客单转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-06.jpg" alt="电竞解说口播"></div>
+            <div class="case-meta"><h3>电竞解说口播</h3><p>赛事高光 / 情绪拉满 / 完播提升</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-07.jpg" alt="产业园区宣传片"></div>
+            <div class="case-meta"><h3>产业园区宣传片</h3><p>政府招商 / 企业入驻 / 区域形象</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-08.jpg" alt="商业认知IP口播"></div>
+            <div class="case-meta"><h3>商业认知IP口播</h3><p>老板人设 / 高客单转化 / 信任背书</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-09.jpg" alt="餐饮老板口播"></div>
+            <div class="case-meta"><h3>餐饮老板口播</h3><p>门店信任 / 团购转化 / 老板IP</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-10.jpg" alt="科技公司宣传片"></div>
+            <div class="case-meta"><h3>科技公司宣传片</h3><p>产品实力 / 官网首屏 / 商务合作</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-11.jpg" alt="游戏测评主播视频"></div>
+            <div class="case-meta"><h3>游戏测评主播视频</h3><p>产品测评 / 游戏卖点 / 完播转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-12.jpg" alt="电商知识付费口播"></div>
+            <div class="case-meta"><h3>电商知识付费口播</h3><p>痛点切入 / 课程转化 / 私域引流</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-13.jpg" alt="美妆口播"></div>
+            <div class="case-meta"><h3>美妆口播</h3><p>产品种草 / 使用对比 / 下单引导</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-14.jpg" alt="财经IP口播"></div>
+            <div class="case-meta"><h3>财经IP口播</h3><p>观点输出 / 专业背书 / 私域承接</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-15.jpg" alt="AI主题视频"></div>
+            <div class="case-meta"><h3>AI主题视频</h3><p>AI工具演示 / 效率提升 / 课程转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-16.jpg" alt="电商带货短视频"></div>
+            <div class="case-meta"><h3>电商带货短视频</h3><p>卖点前置 / 转化引导 / 千川测试</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-17.jpg" alt="企业Vlog"></div>
+            <div class="case-meta"><h3>企业Vlog</h3><p>企业日常 / 品牌信任 / 私域承接</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-18.jpg" alt="房产Vlog"></div>
+            <div class="case-meta"><h3>房产Vlog</h3><p>房源展示 / 同城引流 / 到店咨询</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-19.jpg" alt="AI知识付费视频"></div>
+            <div class="case-meta"><h3>AI知识付费视频</h3><p>AI课程 / 低价引流 / 私域转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-20.jpg" alt="行业Vlog"></div>
+            <div class="case-meta"><h3>行业Vlog</h3><p>行业日常 / 专业形象 / 信任建立</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-21.jpg" alt="带货短视频"></div>
+            <div class="case-meta"><h3>带货短视频</h3><p>商品卖点 / 下单引导 / 转化测试</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-22.jpg" alt="创业Vlog"></div>
+            <div class="case-meta"><h3>创业Vlog</h3><p>创业故事 / 人设打造 / 关注留存</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-23.jpg" alt="财经IP口播·热点版"></div>
+            <div class="case-meta"><h3>财经IP口播·热点版</h3><p>热点解读 / 观点输出 / 私域承接</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-24.jpg" alt="食品厂宣传片"></div>
+            <div class="case-meta"><h3>食品厂宣传片</h3><p>工厂实力 / 品牌信任 / 招商展示</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-25.jpg" alt="付费短视频口播"></div>
+            <div class="case-meta"><h3>付费短视频口播</h3><p>痛点开场 / 课程转化 / 私域引流</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-26.jpg" alt="知识付费科普视频"></div>
+            <div class="case-meta"><h3>知识付费科普视频</h3><p>知识科普 / 信任建立 / 课程转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-27.jpg" alt="知识付费视频"></div>
+            <div class="case-meta"><h3>知识付费视频</h3><p>干货输出 / 专业背书 / 私域转化</p></div>
+          </article>
+        </div>
+
+        <!-- 第二组：复制 27 个案例，实现无缝滚动 -->
+        <div class="case-group" aria-hidden="true">
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-01.jpg" alt="本地餐饮老板口播"></div>
+            <div class="case-meta"><h3>本地餐饮老板口播</h3><p>门店信任 / 团购转化 / 老板IP</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-02.jpg" alt="餐饮招商加盟口播"></div>
+            <div class="case-meta"><h3>餐饮招商加盟口播</h3><p>品牌背书 / 加盟线索 / 招商转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-03.jpg" alt="本地生活探店口播"></div>
+            <div class="case-meta"><h3>本地生活探店口播</h3><p>到店核销 / 团购套餐 / 同城引流</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-04.jpg" alt="美业美发老板口播"></div>
+            <div class="case-meta"><h3>美业美发老板口播</h3><p>人设打造 / 私域引流 / 到店转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-05.jpg" alt="中式家具老板口播"></div>
+            <div class="case-meta"><h3>中式家具老板口播</h3><p>产品质感 / 信任建立 / 高客单转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-06.jpg" alt="电竞解说口播"></div>
+            <div class="case-meta"><h3>电竞解说口播</h3><p>赛事高光 / 情绪拉满 / 完播提升</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-07.jpg" alt="产业园区宣传片"></div>
+            <div class="case-meta"><h3>产业园区宣传片</h3><p>政府招商 / 企业入驻 / 区域形象</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-08.jpg" alt="商业认知IP口播"></div>
+            <div class="case-meta"><h3>商业认知IP口播</h3><p>老板人设 / 高客单转化 / 信任背书</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-09.jpg" alt="餐饮老板口播"></div>
+            <div class="case-meta"><h3>餐饮老板口播</h3><p>门店信任 / 团购转化 / 老板IP</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-10.jpg" alt="科技公司宣传片"></div>
+            <div class="case-meta"><h3>科技公司宣传片</h3><p>产品实力 / 官网首屏 / 商务合作</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-11.jpg" alt="游戏测评主播视频"></div>
+            <div class="case-meta"><h3>游戏测评主播视频</h3><p>产品测评 / 游戏卖点 / 完播转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-12.jpg" alt="电商知识付费口播"></div>
+            <div class="case-meta"><h3>电商知识付费口播</h3><p>痛点切入 / 课程转化 / 私域引流</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-13.jpg" alt="美妆口播"></div>
+            <div class="case-meta"><h3>美妆口播</h3><p>产品种草 / 使用对比 / 下单引导</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-14.jpg" alt="财经IP口播"></div>
+            <div class="case-meta"><h3>财经IP口播</h3><p>观点输出 / 专业背书 / 私域承接</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-15.jpg" alt="AI主题视频"></div>
+            <div class="case-meta"><h3>AI主题视频</h3><p>AI工具演示 / 效率提升 / 课程转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-16.jpg" alt="电商带货短视频"></div>
+            <div class="case-meta"><h3>电商带货短视频</h3><p>卖点前置 / 转化引导 / 千川测试</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-17.jpg" alt="企业Vlog"></div>
+            <div class="case-meta"><h3>企业Vlog</h3><p>企业日常 / 品牌信任 / 私域承接</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-18.jpg" alt="房产Vlog"></div>
+            <div class="case-meta"><h3>房产Vlog</h3><p>房源展示 / 同城引流 / 到店咨询</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-19.jpg" alt="AI知识付费视频"></div>
+            <div class="case-meta"><h3>AI知识付费视频</h3><p>AI课程 / 低价引流 / 私域转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-20.jpg" alt="行业Vlog"></div>
+            <div class="case-meta"><h3>行业Vlog</h3><p>行业日常 / 专业形象 / 信任建立</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-21.jpg" alt="带货短视频"></div>
+            <div class="case-meta"><h3>带货短视频</h3><p>商品卖点 / 下单引导 / 转化测试</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-22.jpg" alt="创业Vlog"></div>
+            <div class="case-meta"><h3>创业Vlog</h3><p>创业故事 / 人设打造 / 关注留存</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-23.jpg" alt="财经IP口播·热点版"></div>
+            <div class="case-meta"><h3>财经IP口播·热点版</h3><p>热点解读 / 观点输出 / 私域承接</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-24.jpg" alt="食品厂宣传片"></div>
+            <div class="case-meta"><h3>食品厂宣传片</h3><p>工厂实力 / 品牌信任 / 招商展示</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-25.jpg" alt="付费短视频口播"></div>
+            <div class="case-meta"><h3>付费短视频口播</h3><p>痛点开场 / 课程转化 / 私域引流</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-26.jpg" alt="知识付费科普视频"></div>
+            <div class="case-meta"><h3>知识付费科普视频</h3><p>知识科普 / 信任建立 / 课程转化</p></div>
+          </article>
+          <article class="case-card">
+            <div class="case-img"><img data-src="assets/images/case-27.jpg" alt="知识付费视频"></div>
+            <div class="case-meta"><h3>知识付费视频</h3><p>干货输出 / 专业背书 / 私域转化</p></div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="cases-more">
+        <span class="cases-more-text">更多行业案例</span>
+        <a class="btn btn-solid js-feishu"
+           href="https://kcl8dm3wuh.feishu.cn/wiki/PIvnwIlYciksEfkD2m3cGf8knEe?from=from_copylink"
+           target="_blank" rel="noopener">打开作品库 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我：纸感浅色带 -->
+  <section id="about" class="band-paper reveal">
+    <div class="container">
+      <div class="about-layout">
+        <div class="about-left">
+          <div class="section-head">
+            <div class="kicker">ABOUT ME</div>
+            <h2>不只是剪辑师，<br>是懂生意的<br>内容执行者</h2>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <p>
+            我是云升，来自成都，双一流本科出身。做过大客户销售、直播运营、短视频运营、矩阵引流，不仅懂需求懂人性，也长期扎根在全域流量运营一线。
+          </p>
+          <p>
+            我很清楚：<br>
+            <strong>老板要的不是“出技术”，而是“出效果”——能理解商业目标、能快速出片、能配合投流测试、还能持续稳定交付的人。</strong>
+          </p>
+          <p>
+            所以我做剪辑 / 运营，核心只有一个：
+          </p>
+
+          <div class="traffic-line">
+            <span class="traffic-big">一切为了<em>流量</em>！</span>
+            <span class="traffic-sub">不自嗨炫技，对完播、点击、转化负责。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心优势 -->
+  <section id="advantages" class="reveal">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">CORE STRENGTHS</div>
+        <h2>老板最关心的四件事，我都能接住</h2>
+        <p>高端剪辑 + 流量思维 + 运营网感</p>
+      </div>
+
+      <div class="adv-grid">
+        <article class="adv-card">
+          <div class="index">01</div>
+          <h3>高端创意剪辑｜有质感，也有节奏</h3>
+          <ul>
+            <li>商业宣传片、企业IP口播、产品种草、剧情短片、混剪包装</li>
+            <li>强前3秒钩子、情绪推进、BGM卡点、信息密度控制</li>
+            <li>按平台调性出不同版本：抖音 / 视频号 / 小红书 / 信息流</li>
+          </ul>
+        </article>
+
+        <article class="adv-card">
+          <div class="index">02</div>
+          <h3>懂投流｜知道什么素材能花钱跑</h3>
+          <ul>
+            <li>理解付费投放素材逻辑：黄金前3秒、卖点前置、痛点刺激、行动引导</li>
+            <li>能配合多版本A/B测试：不同开头、不同节奏、不同字幕包装</li>
+            <li>不只看“剪得漂不漂亮”，更看CTR、完播、转化素材表现</li>
+          </ul>
+        </article>
+
+        <article class="adv-card">
+          <div class="index">03</div>
+          <h3>懂运营｜有网感，不是工具人</h3>
+          <ul>
+            <li>做过企业全域流量运营、个人IP、矩阵账号</li>
+            <li>懂选题、脚本、账号定位、内容排期、评论区承接</li>
+            <li>能主动给创意建议，而不是等需求、等脚本、等安排</li>
+          </ul>
+        </article>
+
+        <article class="adv-card">
+          <div class="index">04</div>
+          <h3>AI｜电商、剧情、口播全方位</h3>
+          <ul>
+            <li>AI电商：商品卖点拆解，信息流素材批量二创，快速测试跑量</li>
+            <li>AI短剧：分镜生成、角色口播、剧情混剪，低成本产出内容</li>
+            <li>AI口播：数字人口播、多平台版本、字幕包装，高效铺量</li>
+            <li>AI音频：AI配音、音效匹配、BGM快速生成，提升完播</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品集 -->
+  <section id="works" class="works-section reveal">
+    <div class="works-watermark" aria-hidden="true">PORTFOLIO</div>
+
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">PORTFOLIO</div>
+        <h2>作品展示</h2>
+      </div>
+
+      <div class="works-banner">
+        <div class="banner-text">
+          <p>视频成片、更多案例统一放在飞书云文档，点击右侧按钮直接打开。</p>
+        </div>
+        <a class="btn btn-solid js-feishu"
+           href="https://kcl8dm3wuh.feishu.cn/wiki/PIvnwIlYciksEfkD2m3cGf8knEe?from=from_copylink"
+           target="_blank" rel="noopener">打开作品库 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系合作：纸感浅色带 -->
+  <section id="contact" class="contact-band reveal">
+    <div class="container">
+      <div class="contact-box">
+        <div class="kicker">CONTACT</div>
+        <h2>想找一个懂流量、能出片、<br>高执行力的剪辑？</h2>
+        <p>欢迎老板直接加微信，发需求或发作品，高效沟通。</p>
+
+        <div class="contact-actions">
+          <button class="btn btn-solid" onclick="copyWechat()">复制微信号：Jaspar_777</button>
+          <a class="btn js-feishu"
+             href="https://kcl8dm3wuh.feishu.cn/wiki/PIvnwIlYciksEfkD2m3cGf8knEe?from=from_copylink"
+             target="_blank" rel="noopener">作品库 ↗</a>
+        </div>
+
+        <div class="contact-info">
+          <span>所在地：<strong>成都</strong></span>
+          <span>合作方式：<strong>远程 / 驻场 / 项目制 / 长期</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 · 成都 · 云升 · 高端剪辑 × 流量运营 × AI创意
+</footer>
+
+<div class="toast" id="toast">微信号已复制：Jaspar_777</div>
+
+<script>
+  const FEISHU_URL = 'https://kcl8dm3wuh.feishu.cn/wiki/PIvnwIlYciksEfkD2m3cGf8knEe?from=from_copylink';
+
+  document.querySelectorAll('.js-feishu').forEach(a => {
+    a.setAttribute('href', FEISHU_URL);
+  });
+
+  const sectionMap = {};
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    const href = a.getAttribute('href');
+    if (href && href.startsWith('#') && href.length > 1) {
+      const target = document.querySelector(href);
+      if (target) sectionMap[href.slice(1)] = { link: a, el: target };
+    }
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      e.preventDefault();
+      target.classList.add('visible');
+
+      const offset = 86;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          Object.values(sectionMap).forEach(item => item.link.classList.remove('active'));
+          if (sectionMap[id]) sectionMap[id].link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    Object.values(sectionMap).forEach(item => spy.observe(item.el));
+  }
+
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-ready');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  }
+
+  /* 图片路径兜底 */
+  function resolveImageSrc(raw, onFound, onFail) {
+    raw = (raw || '').trim();
+    if (!raw) { onFail && onFail(); return; }
+
+    const hasExt = /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(raw);
+    const base = raw.replace(/\.(jpg|jpeg|png|webp|gif|svg)$/i, '');
+    const candidates = [];
+    if (hasExt) candidates.push(raw);
+    candidates.push(base + '.jpg', base + '.jpeg', base + '.png', base + '.webp', base);
+    const unique = [...new Set(candidates)];
+    let i = 0;
+
+    (function tryNext() {
+      if (i >= unique.length) { onFail && onFail(); return; }
+      const url = unique[i++];
+      const tester = new Image();
+      tester.onload = () => onFound && onFound(url);
+      tester.onerror = tryNext;
+      tester.src = url;
+    })();
+  }
+
+  document.querySelectorAll('.case-card img[data-src]').forEach(img => {
+    const raw = img.dataset.src;
+    const wrap = img.closest('.case-img');
+    resolveImageSrc(
+      raw,
+      (valid) => { img.src = valid; },
+      () => { img.remove(); if (wrap) wrap.classList.add('img-error'); }
+    );
+  });
+
+  /* 案例：自动横向滚动 + 鼠标拖拽滑动 + 触摸滑动 + 悬停暂停 */
+  (function initCasesScroll() {
+    const viewport = document.getElementById('casesViewport');
+    const track = document.getElementById('casesTrack');
+    const firstGroup = document.getElementById('caseGroup');
+    if (!viewport || !track || !firstGroup) return;
+
+    let paused = false;
+    let halfWidth = 0;
+    let resumeTimer = null;
+
+    let isDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+
+    function updateHalf() {
+      const groupWidth = firstGroup.getBoundingClientRect().width;
+      const style = window.getComputedStyle(track);
+      const gap = parseFloat(style.gap) || 0;
+      halfWidth = groupWidth + gap;
+    }
+
+    updateHalf();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(updateHalf).observe(firstGroup);
+    } else {
+      window.addEventListener('resize', updateHalf);
+      window.addEventListener('load', updateHalf);
+    }
+
+    function tick() {
+      if (!paused && halfWidth > 0) {
+        viewport.scrollLeft += 0.55;
+        if (viewport.scrollLeft >= halfWidth) {
+          viewport.scrollLeft -= halfWidth;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    viewport.addEventListener('mouseenter', () => {
+      if (!isDown) paused = true;
+    });
+
+    viewport.addEventListener('mouseleave', () => {
+      if (!isDown) paused = false;
+      isDown = false;
+      viewport.classList.remove('dragging');
+    });
+
+    viewport.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      isDown = true;
+      paused = true;
+      startX = e.pageX - viewport.offsetLeft;
+      startScrollLeft = viewport.scrollLeft;
+      viewport.classList.add('dragging');
+      e.preventDefault();
+    });
+
+    viewport.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - viewport.offsetLeft;
+      const walk = x - startX;
+      viewport.scrollLeft = startScrollLeft - walk;
+    });
+
+    function endDrag() {
+      if (!isDown) return;
+      isDown = false;
+      viewport.classList.remove('dragging');
+      if (viewport.matches(':hover')) {
+        paused = true;
+      } else {
+        paused = false;
+      }
+    }
+
+    viewport.addEventListener('mouseup', endDrag);
+    window.addEventListener('mouseup', endDrag);
+
+    viewport.addEventListener('touchstart', () => {
+      paused = true;
+      clearTimeout(resumeTimer);
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', () => {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => { paused = false; }, 2800);
+    }, { passive: true });
+
+    viewport.addEventListener('wheel', () => {
+      paused = true;
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => { paused = false; }, 2800);
+    }, { passive: true });
+  })();
+
+  /* 微信复制 */
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg || '微信号已复制：Jaspar_777';
+    toast.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('微信号已复制：' + text); }
+    catch (err) { showToast('复制失败，请手动复制：' + text); }
+    document.body.removeChild(ta);
+  }
+
+  function copyWechat() {
+    const text = 'Jaspar_777';
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text)
+        .then(() => showToast('微信号已复制：' + text))
+        .catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function copyWechatHero(btn) {
+    copyWechat();
+    if (btn) btn.textContent = '复制微信：Jaspar_777';
+  }
+</script>
+
+</body>
+</html>
