@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云升｜高端剪辑 · 流量型内容操盘</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --bg-elev: #ffffff;
+    --card: #ffffff;
+    --card-2: #f1eee7;
+    --text: #15171a;
+    --muted: #5f6672;
+    --accent: #b86b00;
+    --accent-2: #d9480f;
+    --border: rgba(0, 0, 0, .08);
+    --shadow: 0 10px 30px rgba(0, 0, 0, .08);
+  }
+  [data-theme="dark"] {
+    --bg: #0a0c0f;
+    --bg-elev: #11151b;
+    --card: #141a22;
+    --card-2: #1a222d;
+    --text: #f4f6f8;
+    --muted: #98a2b3;
+    --accent: #f2b45c;
+    --accent-2: #ff7a45;
+    --border: rgba(255, 255, 255, .08);
+    --shadow: 0 16px 40px rgba(0, 0, 0, .35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: clip;
+    transition: background .3s, color .3s;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(242, 180, 92, .12), transparent 35%),
+      radial-gradient(circle at 85% 0%, rgba(255, 122, 69, .10), transparent 32%);
+  }
+
+  a { color: inherit; }
+
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  section[id] { scroll-margin-top: 84px; }
+
+  /* ========== 导航 ========== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+  }
+  @supports (background: color-mix(in srgb, red 50%, transparent)) {
+    header { background: color-mix(in srgb, var(--bg) 82%, transparent); }
+  }
+
+  .nav {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #111;
+    font-size: 15px;
+    font-weight: 900;
+  }
+  .logo small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    transition: color .2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s, border-color .2s, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-color: transparent;
+    color: #111;
+  }
+  .btn-primary:hover { filter: brightness(1.05); }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+  }
+
+  .menu-btn { display: none; }
+
+  /* ========== Hero ========== */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 48px;
+    align-items: center;
+    padding: 84px 0 64px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  .hero h1 {
+    font-size: clamp(34px, 5vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-desc {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 560px;
+    margin-bottom: 26px;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  .tag {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-meta {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .visual-card {
+    position: relative;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    background:
+      linear-gradient(160deg, rgba(242, 180, 92, .14), transparent 45%),
+      var(--card);
+    box-shadow: var(--shadow);
+    padding: 22px;
+    overflow: hidden;
+  }
+  .visual-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, black, transparent 75%);
+  }
+  .visual-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .visual-top .dot-row { display: flex; gap: 6px; }
+  .visual-top .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--border);
+  }
+  .visual-badge {
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .player {
+    position: relative;
+    z-index: 1;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #1f2937, #0f172a);
+    aspect-ratio: 16 / 10;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .player::before {
+    content: "";
+    position: absolute;
+    width: 65%;
+    height: 65%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242, 180, 92, .32), transparent 65%);
+    filter: blur(8px);
+  }
+  .play {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .25);
+    color: #fff;
+    font-size: 22px;
+    backdrop-filter: blur(6px);
+  }
+  .timeline {
+    position: relative;
+    z-index: 1;
+    margin-top: 18px;
+    display: grid;
+    gap: 9px;
+  }
+  .track {
+    height: 7px;
+    border-radius: 99px;
+    background: var(--card-2);
+    overflow: hidden;
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+  .visual-foot {
+    position: relative;
+    z-index: 1;
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ========== 数据条 ========== */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin: 12px 0 40px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+  .stat strong {
+    display: block;
+    font-size: clamp(20px, 2.4vw, 28px);
+    color: var(--accent);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .stat span { font-size: 12px; color: var(--muted); }
+
+  section { padding: 64px 0; }
+  .section-head { margin-bottom: 34px; }
+  .section-head .kicker {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .section-head h2 {
+    font-size: clamp(24px, 3.2vw, 36px);
+    line-height: 1.25;
+    letter-spacing: -.5px;
+  }
+  .section-head p {
+    color: var(--muted);
+    max-width: 680px;
+    margin-top: 10px;
+  }
+
+  /* ========== 关于 ========== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+    align-items: start;
+  }
+  .about-text p { color: var(--muted); margin-bottom: 14px; }
+  .about-text strong { color: var(--text); }
+  .standard-list { display: grid; gap: 14px; }
+  .standard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    gap: 14px;
+  }
+  .standard .num {
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(242, 180, 92, .15);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .standard h4 { font-size: 15px; margin-bottom: 4px; }
+  .standard p { font-size: 13px; color: var(--muted); }
+
+  /* ========== 核心优势 ========== */
+  .adv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .adv-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px;
+    overflow: hidden;
+    transition: transform .25s, border-color .25s;
+  }
+  .adv-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+  .adv-card .index {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(242, 180, 92, .28);
+    margin-bottom: 14px;
+  }
+  .adv-card h3 { font-size: 19px; margin-bottom: 10px; }
+  .adv-card ul { list-style: none; display: grid; gap: 8px; }
+  .adv-card li {
+    position: relative;
+    padding-left: 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .adv-card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .68em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ========== 作品集（纯图片） ========== */
+  .feishu-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 28px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(circle at 0% 50%, rgba(242, 180, 92, .18), transparent 45%),
+      var(--card);
+    margin-bottom: 26px;
+  }
+  .feishu-banner h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .feishu-banner p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+  }
+  .feishu-banner .btn { white-space: nowrap; }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .work-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .25s, border-color .25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .work-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+
+  .work-cover {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    display: grid;
+    place-items: center;
+  }
+  .work-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s;
+  }
+  .work-card:hover .work-cover img { transform: scale(1.04); }
+
+  .work-cover .cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, .55), transparent 55%);
+    pointer-events: none;
+  }
+  .work-cover .zoom-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    background: rgba(0, 0, 0, .55);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .work-cover.img-error {
+    background:
+      repeating-linear-gradient(45deg, #1f2937, #1f2937 10px, #253041 10px, #253041 20px);
+  }
+  .work-cover.img-error::after {
+    content: "图片未找到，请检查文件名和扩展名";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #d1d5db;
+    font-size: 13px;
+    text-align: center;
+    padding: 16px;
+  }
+
+  .work-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+  .work-body h3 { font-size: 17px; margin-bottom: 7px; }
+  .work-body p { font-size: 13px; color: var(--muted); margin-bottom: 12px; flex: 1; }
+  .work-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .work-meta span {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--card-2);
+    color: var(--muted);
+  }
+  .work-result {
+    font-size: 12px;
+    color: var(--accent);
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+  }
+
+  /* 飞书入口卡片 */
+  .feishu-card {
+    cursor: pointer;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(242, 180, 92, .18), transparent 55%),
+      var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform .25s, border-color .25s;
+    min-height: 100%;
+  }
+  .feishu-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+  .feishu-card .feishu-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: rgba(242, 180, 92, .16);
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  .feishu-card h3 { font-size: 20px; margin-bottom: 8px; }
+  .feishu-card p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .feishu-card .link-text {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  /* ========== 经历 ========== */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+  }
+  .exp-card .exp-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .exp-card h3 { font-size: 17px; }
+  .exp-card .date { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .exp-card .role {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .exp-card ul { list-style: none; display: grid; gap: 7px; }
+  .exp-card li {
+    position: relative;
+    padding-left: 15px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .exp-card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .68em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .skill-strip {
+    margin-top: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 24px;
+  }
+  .skill-strip h3 { font-size: 16px; margin-bottom: 12px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+  .skill-tags span {
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--card-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  /* ========== 交付承诺 ========== */
+  .promise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .promise {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .promise .icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(242, 180, 92, .15);
+    color: var(--accent);
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .promise h4 { font-size: 15px; margin-bottom: 6px; }
+  .promise p { font-size: 13px; color: var(--muted); }
+
+  /* ========== 联系 ========== */
+  .contact-box {
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(242, 180, 92, .16), transparent 55%),
+      var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 56px 24px;
+  }
+  .contact-box h2 {
+    font-size: clamp(26px, 3.4vw, 38px);
+    margin-bottom: 12px;
+  }
+  .contact-box p { color: var(--muted); max-width: 560px; margin: 0 auto 26px; }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+  .contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 26px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .contact-info strong { color: var(--text); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 26px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* ========== 图片放大弹窗 ========== */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .78);
+    backdrop-filter: blur(6px);
+  }
+  .modal.open { display: flex; }
+  .modal-inner {
+    width: min(960px, 100%);
+    max-height: 92vh;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .modal-head h3 { font-size: 16px; }
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .modal-body {
+    padding: 16px 18px 20px;
+    overflow: auto;
+  }
+  .image-wrap {
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    min-height: 240px;
+    max-height: 68vh;
+  }
+  .image-wrap img {
+    max-width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    display: block;
+  }
+  .image-empty {
+    color: #bbb;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    display: none;
+  }
+  .modal-desc {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .modal-tip {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .modal-tip a { color: var(--accent); font-weight: 600; }
+
+  /* ========== Toast ========== */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 20px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .25s;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ========== 滚动动画 ========== */
+  html.js-ready .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  html.js-ready .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ========== 响应式 ========== */
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; gap: 34px; padding-top: 56px; }
+    .visual-card { max-width: 560px; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .about-grid { grid-template-columns: 1fr; }
+    .works-grid { grid-template-columns: 1fr; }
+    .promise-grid { grid-template-columns: repeat(2, 1fr); }
+    .feishu-banner { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 720px) {
+    .menu-btn { display: grid; }
+    .nav-links {
+      position: absolute;
+      top: 68px;
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 24px 16px;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { border-bottom: 1px solid var(--border); }
+    .nav-links a { display: block; padding: 14px 0; font-size: 15px; }
+    .nav-actions .btn-primary { display: none; }
+
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .adv-grid { grid-template-columns: 1fr; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .promise-grid { grid-template-columns: 1fr; }
+    section { padding: 48px 0; }
+    .hero { padding: 44px 0 40px; }
+    .contact-box { padding: 40px 18px; }
+    .feishu-banner { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark">云</span>
+      <span>
+        云升
+        <small>EDIT · FLOW · AI</small>
+      </span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">关于我</a></li>
+      <li><a href="#advantages">核心优势</a></li>
+      <li><a href="#works">作品集</a></li>
+      <li><a href="#experience">经历背书</a></li>
+      <li><a href="#contact">联系合作</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn icon-btn" id="themeBtn" aria-label="切换主题">🌙</button>
+      <a class="btn btn-primary" href="#contact">聊合作</a>
+      <button class="btn icon-btn menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="container hero">
+    <div>
+      <div class="eyebrow">成都 · 高端剪辑 × 流量型内容操盘</div>
+      <h1>
+        把片子剪好看，<br>
+        更让素材<span>跑出转化</span>。
+      </h1>
+      <p class="hero-desc">
+        我是云升。懂创意剪辑，也懂短视频投流、企业IP与AI工作流提效。
+        网页展示精选封面与截图，完整视频成片请前往飞书作品库查看。
+      </p>
+
+      <div class="hero-tags">
+        <span class="tag">高端商业剪辑</span>
+        <span class="tag">付费投流素材</span>
+        <span class="tag">企业 / 个人IP短视频</span>
+        <span class="tag">AI智能体工作流提效</span>
+        <span class="tag">矩阵内容批量交付</span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#works">查看图片作品</a>
+        <a class="btn js-feishu-link" href="#" target="_blank" rel="noopener">飞书完整作品库 ↗</a>
+        <button class="btn" onclick="copyWechat()">复制微信：Jaspar_777</button>
+      </div>
+
+      <div class="hero-meta">
+        <span>📍 成都</span>
+        <span>·</span>
+        <span>可远程 / 驻场协作</span>
+        <span>·</span>
+        <span>响应快，不拖节奏</span>
+      </div>
+    </div>
+
+    <div class="visual-card" aria-hidden="true">
+      <div class="visual-top">
+        <div class="dot-row">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <span class="visual-badge">EDIT / FLOW</span>
+      </div>
+
+      <div class="player">
+        <div class="play">🖼</div>
+      </div>
+
+      <div class="timeline">
+        <div class="track"><i style="width: 78%"></i></div>
+        <div class="track"><i style="width: 52%"></i></div>
+        <div class="track"><i style="width: 91%"></i></div>
+      </div>
+
+      <div class="visual-foot">
+        <span>HOOK · RHYTHM · CONVERSION</span>
+        <span>PORTFOLIO</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-top:0;">
+    <div class="stats reveal">
+      <div class="stat">
+        <strong data-count="100">100</strong>
+        <span>AI智能体 / 工作流实战案例</span>
+      </div>
+      <div class="stat">
+        <strong>0→1</strong>
+        <span>多个企业IP / 个人IP打造</span>
+      </div>
+      <div class="stat">
+        <strong>几十万～百万</strong>
+        <span>IP账号内容操盘经验</span>
+      </div>
+      <div class="stat">
+        <strong data-count="400">400</strong>
+        <span>校园及项目团队统筹人数</span>
+      </div>
+      <div class="stat">
+        <strong data-count="20">20</strong>
+        <span>万+ 校园阶段业绩结果</span>
+      </div>
+      <div class="stat">
+        <strong>多行业</strong>
+        <span>企业全域流量运营经验</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="container reveal">
+    <div class="section-head">
+      <div class="kicker">ABOUT ME</div>
+      <h2>我不只是剪辑师，<br>我是懂生意的内容执行者</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          我是云升，来自成都，自动化专业出身。做过大客户销售、企业服务、团队统筹，也长期扎根在
+          <strong>AI智能体与全域流量运营</strong>一线。
+        </p>
+        <p>
+          我发起 / 参与【云智AI社】，服务过川南多家企业的全域流量运营，从0到1打造过多个几万到几十万、百万级企业IP和个人IP，
+          也联合打造过矩阵截流软件、克隆系统和智能体工作流SaaS。
+        </p>
+        <p>
+          这些经历让我很清楚一件事：<br>
+          <strong>老板要的不是“会软件的人”，而是能理解商业目标、能快速出片、能配合投流测试、还能持续稳定交付的人。</strong>
+        </p>
+        <p>
+          所以我做剪辑，始终按三个标准要求自己：画面专业、节奏抓人；素材为投放服务；AI提效、准时交付。
+        </p>
+      </div>
+
+      <div class="standard-list">
+        <div class="standard">
+          <div class="num">01</div>
+          <div>
+            <h4>画面专业、节奏抓人</h4>
+            <p>商业片有质感，短视频有网感。强前3秒钩子，情绪推进、BGM卡点、信息密度控制。</p>
+          </div>
+        </div>
+        <div class="standard">
+          <div class="num">02</div>
+          <div>
+            <h4>素材为投放服务</h4>
+            <p>考虑完播、点击、转化，而不是自嗨炫技。能配合多版本A/B测试与快速迭代。</p>
+          </div>
+        </div>
+        <div class="standard">
+          <div class="num">03</div>
+          <div>
+            <h4>AI提效、准时交付</h4>
+            <p>用智能体与工作流降低重复劳动，把时间花在创意和节奏上，不拖老板节奏。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="advantages" class="container reveal">
+    <div class="section-head">
+      <div class="kicker">CORE STRENGTHS</div>
+      <h2>老板最关心的四件事，我都能接住</h2>
+      <p>高端剪辑 + 投流思维 + 运营网感 + AI产能，不是单一工具人。</p>
+    </div>
+
+    <div class="adv-grid">
+      <article class="adv-card">
+        <div class="index">01</div>
+        <h3>高端创意剪辑｜有质感，也有节奏</h3>
+        <ul>
+          <li>商业宣传片、企业IP口播、产品种草、剧情短片、混剪包装</li>
+          <li>强前3秒钩子、情绪推进、BGM卡点、信息密度控制</li>
+          <li>按平台调性出不同版本：抖音 / 视频号 / 小红书 / 信息流</li>
+        </ul>
+      </article>
+
+      <article class="adv-card">
+        <div class="index">02</div>
+        <h3>懂投流｜知道什么素材能花钱跑</h3>
+        <ul>
+          <li>理解付费投放素材逻辑：黄金前3秒、卖点前置、痛点刺激、行动引导</li>
+          <li>能配合多版本A/B测试：不同开头、不同节奏、不同字幕包装</li>
+          <li>不只看“剪得漂不漂亮”，更看CTR、完播、转化素材表现</li>
+        </ul>
+      </article>
+
+      <article class="adv-card">
+        <div class="index">03</div>
+        <h3>懂运营｜有网感，不是工具人</h3>
+        <ul>
+          <li>做过企业全域流量运营、个人IP、矩阵账号</li>
+          <li>懂选题、脚本、账号定位、内容排期、评论区承接</li>
+          <li>能主动给创意建议，而不是等需求、等脚本、等安排</li>
+        </ul>
+      </article>
+
+      <article class="adv-card">
+        <div class="index">04</div>
+        <h3>AI工作流｜产能高，不耽误节奏</h3>
+        <ul>
+          <li>100+智能体实战经验，熟悉AI脚本拆解、字幕、粗剪、素材管理、批量二创</li>
+          <li>把重复流程工作流化，快速产出多版本投流素材</li>
+          <li>有矩阵截流 / 克隆系统经验，理解规模化内容生产的效率要求</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="works" class="container reveal">
+    <div class="section-head">
+      <div class="kicker">PORTFOLIO</div>
+      <h2>精选作品展示</h2>
+      <p>
+        网页展示高清作品封面与截图，点击图片可放大查看。
+        完整视频成片与更多案例，请前往飞书云文档作品库查看。
+      </p>
+    </div>
+
+    <div class="feishu-banner">
+      <div>
+        <h3>飞书云文档 · 完整作品库</h3>
+        <p>视频成片、投流素材、更多案例统一放在飞书云文档，点击右侧按钮直接打开。</p>
+      </div>
+      <a class="btn btn-primary js-feishu-link" href="#" target="_blank" rel="noopener">打开飞书作品库 ↗</a>
+    </div>
+
+    <div class="works-grid">
+
+      <!-- 图片作品：把你仓库里的 assets/images/pic01 放这里；代码会自动尝试 .jpg/.png/.webp 或无后缀 -->
+      <article class="work-card"
+               data-title="精选作品 01 · 封面 / 剧照展示"
+               data-desc="网页展示高清封面与截图。完整视频成片请前往飞书云文档作品库查看。"
+               data-image="assets/images/pic01.jpg">
+        <div class="work-cover">
+          <img class="work-cover-img" data-src="assets/images/pic01.jpg" alt="精选作品 01">
+          <div class="cover-overlay"></div>
+          <span class="zoom-hint">点击放大 🔍</span>
+        </div>
+        <div class="work-body">
+          <h3>精选作品 01 · 封面 / 剧照展示</h3>
+          <p>点击图片放大查看。完整视频成片与更多案例请前往飞书作品库。</p>
+          <div class="work-meta">
+            <span>商业剪辑</span>
+            <span>视觉包装</span>
+            <span>封面展示</span>
+          </div>
+          <div class="work-result">点击查看大图 · 视频请到飞书云文档</div>
+        </div>
+      </article>
+
+      <!-- 飞书入口卡片 -->
+      <a class="feishu-card js-feishu-link" href="#" target="_blank" rel="noopener">
+        <div class="feishu-icon">📁</div>
+        <h3>飞书云文档 · 视频作品库</h3>
+        <p>
+          大文件视频无法直接放 GitHub，我把完整成片、投流素材和更多案例放在飞书云文档里，点击即可查看。
+        </p>
+        <span class="link-text">打开飞书作品库 ↗</span>
+      </a>
+
+      <!-- 后续加更多图片，复制下面模板，改 data-image、title、desc 即可 -->
+      <!--
+      <article class="work-card"
+               data-title="精选作品 02 · 标题"
+               data-desc="作品说明..."
+               data-image="assets/images/pic02.jpg">
+        <div class="work-cover">
+          <img class="work-cover-img" data-src="assets/images/pic02.jpg" alt="精选作品 02">
+          <div class="cover-overlay"></div>
+          <span class="zoom-hint">点击放大 🔍</span>
+        </div>
+        <div class="work-body">
+          <h3>精选作品 02 · 标题</h3>
+          <p>作品说明...</p>
+          <div class="work-meta"><span>标签</span></div>
+          <div class="work-result">点击查看大图</div>
+        </div>
+      </article>
+      -->
+
+    </div>
+  </section>
+
+  <section id="experience" class="container reveal">
+    <div class="section-head">
+      <div class="kicker">EXPERIENCE</div>
+      <h2>经历背书</h2>
+      <p>流量运营、AI实战、B端销售、团队统筹，构成了我做内容剪辑的商业理解底座。</p>
+    </div>
+
+    <div class="exp-grid">
+      <article class="exp-card">
+        <div class="exp-top">
+          <h3>云智AI社</h3>
+          <span class="date">团队联合发起人</span>
+        </div>
+        <div class="role">AI智能体 · 流量运营</div>
+        <ul>
+          <li>专注AI智能体实战与流量运营落地</li>
+          <li>运营多个AI实战社群、流量运营社群</li>
+          <li>联合打造矩阵截流软件、克隆系统</li>
+          <li>智能体 / 工作流SaaS系统联合开发</li>
+        </ul>
+      </article>
+
+      <article class="exp-card">
+        <div class="exp-top">
+          <h3>企业全域流量运营</h3>
+          <span class="date">川南多家企业</span>
+        </div>
+        <div class="role">内容策略 · 流量运营</div>
+        <ul>
+          <li>服务某康、某智科技、某川食品等企业</li>
+          <li>从0到1打造多个抖音几万、几十万、百万企业IP / 个人IP</li>
+          <li>负责内容策略、流量运营与素材迭代</li>
+        </ul>
+      </article>
+
+      <article class="exp-card">
+        <div class="exp-top">
+          <h3>用友网络</h3>
+          <span class="date">2022.07 - 2023.10</span>
+        </div>
+        <div class="role">客户经理</div>
+        <ul>
+          <li>负责客户拓展、方案呈现、商务谈判、签约与客情维护</li>
+          <li>年度签约回款24万，辅助项目146万</li>
+          <li>强沟通、强推进、强结果导向</li>
+        </ul>
+      </article>
+
+      <article class="exp-card">
+        <div class="exp-top">
+          <h3>校园与团队统筹</h3>
+          <span class="date">西南石油大学 · 自动化</span>
+        </div>
+        <div class="role">会长 / 团支部书记 / 校园经理</div>
+        <ul>
+          <li>吉他协会会长：组织大型音乐节20余次，协会560人</li>
+          <li>电信院团支部书记：多次考核优秀，统筹活动与团队</li>
+          <li>中国移动新都分公司校园经理：带领400人团队，累计业绩22万</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="skill-strip">
+      <h3>技能补充</h3>
+      <div class="skill-tags">
+        <span>创意剪辑</span>
+        <span>商业包装</span>
+        <span>字幕特效</span>
+        <span>投流素材迭代</span>
+        <span>账号定位</span>
+        <span>内容策划</span>
+        <span>矩阵运营</span>
+        <span>智能体开发</span>
+        <span>工作流搭建</span>
+        <span>AI辅助批量生产</span>
+        <span>C1驾照</span>
+        <span>吉他 / 架子鼓 / 舞台演出</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container reveal">
+    <div class="section-head">
+      <div class="kicker">DELIVERY PROMISE</div>
+      <h2>合作之后，我如何保证不耽误你的节奏</h2>
+    </div>
+
+    <div class="promise-grid">
+      <div class="promise">
+        <div class="icon">⚡</div>
+        <h4>响应快</h4>
+        <p>需求沟通直接，修改反馈及时，不玩失踪。</p>
+      </div>
+      <div class="promise">
+        <div class="icon">🗓</div>
+        <h4>排期清</h4>
+        <p>明确交付节点，进度透明，按时交付。</p>
+      </div>
+      <div class="promise">
+        <div class="icon">🔁</div>
+        <h4>能改片</h4>
+        <p>接受投流素材快速迭代，不玻璃心。</p>
+      </div>
+      <div class="promise">
+        <div class="icon">🎯</div>
+        <h4>懂商业</h4>
+        <p>先理解目标和受众，再动手剪。</p>
+      </div>
+      <div class="promise">
+        <div class="icon">🤖</div>
+        <h4>AI提效</h4>
+        <p>用工作流处理重复环节，把时间花在创意和节奏上。</p>
+      </div>
+      <div class="promise">
+        <div class="icon">📈</div>
+        <h4>可扩展</h4>
+        <p>从单条成片到矩阵批量素材，都能配合。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container reveal">
+    <div class="contact-box">
+      <div class="kicker" style="font-size:12px;letter-spacing:3px;color:var(--accent);font-weight:700;margin-bottom:12px;">
+        CONTACT
+      </div>
+      <h2>想找一个懂流量、能出片、<br>不拖节奏的剪辑？</h2>
+      <p>欢迎老板直接加微信，发需求或看作品，沟通高效。</p>
+
+      <div class="contact-actions">
+        <button class="btn btn-primary" onclick="copyWechat()">复制微信号：Jaspar_777</button>
+        <a class="btn js-feishu-link" href="#" target="_blank" rel="noopener">飞书作品库 ↗</a>
+        <a class="btn" href="#works">再看图片作品</a>
+      </div>
+
+      <div class="contact-info">
+        <span>微信：<strong>Jaspar_777</strong></span>
+        <span>公众号：<strong>云智AI社</strong></span>
+        <span>所在地：<strong>成都</strong></span>
+        <span>合作方式：<strong>远程 / 驻场 / 项目制 / 长期</strong></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2025 云升 · 高端剪辑 × 流量运营 × AI提效 &nbsp;|&nbsp; 成都 · 云智AI社
+</footer>
+
+<!-- 图片放大弹窗 -->
+<div class="modal" id="imageModal" aria-hidden="true">
+  <div class="modal-inner" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">作品图片</h3>
+      <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="image-wrap">
+        <img id="modalImage" alt="作品大图">
+        <div class="image-empty" id="imageEmpty">
+          图片未加载成功，请检查仓库路径和文件名。<br>
+          例如：assets/images/pic01.jpg 或 assets/images/pic01.png
+        </div>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <p class="modal-tip">
+        想看成片视频？前往
+        <a class="js-feishu-link" href="#" target="_blank" rel="noopener">飞书云文档作品库 ↗</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">微信号已复制：Jaspar_777</div>
+
+<script>
+  /* ============================================================
+     1. 这里改成你的飞书云文档链接（只需改这一处）
+     ============================================================ */
+  const FEISHU_URL = 'https://你的飞书云文档链接';
+
+  /* 统一给所有 .js-feishu-link 赋值 */
+  document.querySelectorAll('.js-feishu-link').forEach(a => {
+    a.setAttribute('href', FEISHU_URL);
+  });
+
+  /* 安全 localStorage */
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSet(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  /* 主题切换 */
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = safeGet('yun-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    root.setAttribute('data-theme', savedTheme);
+  }
+  function syncThemeBtn() {
+    themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+  }
+  syncThemeBtn();
+
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    safeSet('yun-theme', next);
+    syncThemeBtn();
+  });
+
+  /* 移动端菜单 */
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  /* 显式锚点跳转 */
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
+
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      e.preventDefault();
+      navLinks.classList.remove('open');
+      target.classList.add('visible');
+
+      const headerOffset = 76;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+
+      if (history.replaceState) {
+        history.replaceState(null, '', href);
+      }
+    });
+  });
+
+  /* 滚动出现动画 */
+  if ('IntersectionObserver' in window) {
+    root.classList.add('js-ready');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      revealObserver.observe(el);
+    });
+  }
+
+  /* 数字滚动 */
+  const countEls = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window) {
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.count);
+        const duration = 900;
+        const start = performance.now();
+
+        function tick(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased).toString();
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        countObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+
+    countEls.forEach(el => countObserver.observe(el));
+  }
+
+  /* ============================================================
+     2. 图片路径自动兜底：pic01 -> 尝试 jpg/jpeg/png/webp/无后缀
+     ============================================================ */
+  function resolveImageSrc(input, onFound, onFail) {
+    const raw = (input || '').trim();
+    if (!raw) {
+      onFail && onFail();
+      return;
+    }
+
+    const hasExt = /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(raw);
+    const base = raw.replace(/\.(jpg|jpeg|png|webp|gif|svg)$/i, '');
+
+    const candidates = [];
+    if (hasExt) candidates.push(raw);
+    candidates.push(
+      base + '.jpg',
+      base + '.jpeg',
+      base + '.png',
+      base + '.webp',
+      base
+    );
+
+    // 去重
+    const unique = [...new Set(candidates)];
+    let index = 0;
+
+    function tryNext() {
+      if (index >= unique.length) {
+        onFail && onFail();
+        return;
+      }
+      const url = unique[index++];
+      const tester = new Image();
+      tester.onload = () => onFound && onFound(url);
+      tester.onerror = tryNext;
+      tester.src = url;
+    }
+
+    tryNext();
+  }
+
+  /* 初始化所有作品封面图片 */
+  const workCards = document.querySelectorAll('.work-card');
+
+  workCards.forEach(card => {
+    const cover = card.querySelector('.work-cover');
+    const img = card.querySelector('.work-cover-img');
+    const raw = (img && img.dataset.src) || card.dataset.image || '';
+
+    resolveImageSrc(
+      raw,
+      (validUrl) => {
+        if (img) img.src = validUrl;
+        card.dataset.resolvedImage = validUrl;
+      },
+      () => {
+        if (cover) cover.classList.add('img-error');
+        card.dataset.resolvedImage = '';
+      }
+    );
+  });
+
+  /* ============================================================
+     3. 图片放大弹窗
+     ============================================================ */
+  const imageModal = document.getElementById('imageModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalImage = document.getElementById('modalImage');
+  const imageEmpty = document.getElementById('imageEmpty');
+  const modalClose = document.getElementById('modalClose');
+
+  function openImageModal(card) {
+    modalTitle.textContent = card.dataset.title || '作品图片';
+    modalDesc.textContent = card.dataset.desc || '';
+
+    modalImage.style.display = 'none';
+    modalImage.removeAttribute('src');
+    imageEmpty.style.display = 'none';
+
+    const raw = card.dataset.resolvedImage || card.dataset.image || '';
+
+    imageModal.classList.add('open');
+    imageModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    resolveImageSrc(
+      raw,
+      (validUrl) => {
+        modalImage.src = validUrl;
+        modalImage.style.display = 'block';
+        imageEmpty.style.display = 'none';
+      },
+      () => {
+        modalImage.style.display = 'none';
+        imageEmpty.style.display = 'block';
+      }
+    );
+  }
+
+  function closeImageModal() {
+    imageModal.classList.remove('open');
+    imageModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    modalImage.removeAttribute('src');
+    modalImage.style.display = 'none';
+  }
+
+  workCards.forEach(card => {
+    card.addEventListener('click', () => openImageModal(card));
+  });
+
+  modalClose.addEventListener('click', closeImageModal);
+  imageModal.addEventListener('click', (e) => {
+    if (e.target === imageModal) closeImageModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && imageModal.classList.contains('open')) {
+      closeImageModal();
+    }
+  });
+
+  /* 微信复制 */
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg || '微信号已复制：Jaspar_777';
+    toast.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('微信号已复制：' + text);
+    } catch (err) {
+      showToast('复制失败，请手动复制：' + text);
+    }
+    document.body.removeChild(ta);
+  }
+
+  function copyWechat() {
+    const text = 'Jaspar_777';
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text)
+        .then(() => showToast('微信号已复制：' + text))
+        .catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+</script>
+
+</body>
+</html>
